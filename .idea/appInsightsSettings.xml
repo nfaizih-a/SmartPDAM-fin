@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.lastdance.smartpdam" />
+                  <option name="mobileSdkAppId" value="1:401683835598:android:2ea6b6ace59c38a0d87e9f" />
+                  <option name="projectId" value="smartpdam-d22dc" />
+                  <option name="projectNumber" value="401683835598" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
