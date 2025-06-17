@@ -24,7 +24,7 @@
     <LinearLayout
         android:id="@+id/linearLayout"
         android:layout_width="320dp"
-        android:layout_height="400dp"
+        android:layout_height="440dp"
         android:layout_marginTop="52dp"
         android:background="@drawable/bg_login"
         android:elevation="8dp"
@@ -116,16 +116,31 @@
             android:layout_gravity="center"
             android:layout_marginBottom="20dp"
             android:orientation="vertical">
-
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
             <TextView
-                android:id="@+id/textregistrasi"
+                android:id="@+id/textregist"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="7dp"
                 android:fontFamily="@font/poppins"
-                android:text="atau masuk dengan"
+                android:text="Belum punya akun?"
                 android:textSize="11sp" />
+            <TextView
+                android:id="@+id/textregistrasi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textColor="@color/blue_text"
+                android:layout_marginTop="7dp"
+                android:fontFamily="@font/poppins_bold"
+                android:text=" Daftar disini"
+                android:textSize="11sp" />
+        </LinearLayout>
+
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -136,21 +151,20 @@
 
                 <ImageView
                     android:id="@+id/imageViewfb"
-                    android:layout_marginTop="6dp"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
+                    android:layout_width="32dp"
+                    android:layout_height="26dp"
+                    android:layout_marginTop="4dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/logofb" />
 
                 <ImageView
                     android:id="@+id/imageViewggl"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="36dp"
+                    android:layout_height="39dp"
                     android:src="@drawable/lgooggl" />
             </LinearLayout>
 
         </LinearLayout>
-
 
     </LinearLayout>
 
