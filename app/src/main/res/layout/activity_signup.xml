@@ -10,7 +10,7 @@
     <LinearLayout
         android:id="@+id/linearLayout2"
         android:layout_width="320dp"
-        android:layout_height="490dp"
+        android:layout_height="530dp"
         android:background="@drawable/bg_login"
         android:elevation="8dp"
         android:gravity="center"
@@ -28,7 +28,7 @@
         android:layout_marginTop="20dp"
         android:fontFamily="@font/poppins_extrbold"
         android:text="Daftar"
-        android:textSize="25sp" />
+        android:textSize="14sp" />
 
     <TextView
         android:id="@+id/textbawah"
@@ -57,6 +57,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins"
+            android:textColorHint="#042954"
             android:forceHasOverlappingRendering="false"
             android:textSize="12sp" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -78,6 +79,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins"
+            android:textColorHint="#042954"
             android:forceHasOverlappingRendering="false"
             android:inputType="textEmailAddress"
             android:textSize="12sp" />
@@ -100,9 +102,31 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins"
+            android:textColorHint="#042954"
             android:inputType="textPassword"
             android:textSize="12sp" />
     </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/filled2"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="30dp"
+            android:hint="Confirm Password"
+            app:endIconMode="password_toggle"
+            app:startIconDrawable="@android:drawable/ic_lock_lock">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/confirmpasswordregis"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:textColorHint="#042954"
+                android:inputType="textPassword"
+                android:textSize="12sp" />
+        </com.google.android.material.textfield.TextInputLayout>
 
     <Button
         android:id="@+id/buttonregis"
@@ -115,6 +139,7 @@
         android:backgroundTint="#2FC3FF"
         android:fontFamily="@font/poppins_bold"
         android:text="Daftar"
+        android:elevation="15dp"
         android:textColor="#EDF4FF"
         android:textSize="12sp" />
 
@@ -122,6 +147,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:elevation="15dp"
         android:layout_marginBottom="20dp"
         android:orientation="horizontal">
 
@@ -133,7 +159,7 @@
             android:layout_marginTop="5dp"
             android:fontFamily="@font/poppins"
             android:text="Sudah memiliki akun? Masuk"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/login_redirect"
@@ -144,7 +170,7 @@
             android:fontFamily="@font/poppins_bold"
             android:text=" disini"
             android:textColor="#2FC3FF"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
         </LinearLayout>\
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

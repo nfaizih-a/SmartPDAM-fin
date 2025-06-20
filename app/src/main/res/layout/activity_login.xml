@@ -10,8 +10,8 @@
 
     <ImageView
         android:id="@+id/imageView4"
-        android:layout_width="92dp"
-        android:layout_height="82dp"
+        android:layout_width="73dp"
+        android:layout_height="63dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_marginTop="52dp"
@@ -21,50 +21,65 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/logobaru" />
 
-    <LinearLayout
+    <!--    </LinearLayout>-->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/linearLayout"
         android:layout_width="320dp"
         android:layout_height="440dp"
-        android:layout_marginTop="52dp"
+        android:layout_marginTop="8dp"
         android:background="@drawable/bg_login"
-        android:elevation="8dp"
         android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageView4">
-
+        app:layout_constraintTop_toBottomOf="@+id/imageView4">
         <TextView
             android:id="@+id/text_preview"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="48dp"
             android:fontFamily="@font/poppins_extrbold"
             android:text="Selamat Datang Di Smart PDAM"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/textbawah"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
             android:fontFamily="@font/poppins"
             android:text="Silahkan masuk dengan akun anda"
-            android:textSize="11sp" />
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.504"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/text_preview" />
+
+        <!--        <LinearLayout-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_gravity="center"-->
+        <!--            android:layout_marginBottom="20dp"-->
+        <!--            android:orientation="vertical">-->
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/filledTextField"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
-            android:layout_marginTop="15dp"
-            android:layout_marginEnd="30dp"
+            android:layout_marginTop="32dp"
             android:hint="E-mail"
             app:endIconMode="clear_text"
-            app:startIconDrawable="@drawable/baseline_email_24">
+            app:layout_constraintTop_toBottomOf="@+id/textbawah"
+            app:startIconDrawable="@drawable/baseline_email_24"
+            tools:layout_editor_absoluteX="0dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/email_login"
@@ -72,7 +87,10 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
                 android:forceHasOverlappingRendering="false"
-                android:textSize="12sp" />
+                android:textColorHint="#042954"
+                android:textSize="12sp"
+                tools:layout_editor_absoluteX="-3dp"
+                tools:layout_editor_absoluteY="196dp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -80,12 +98,12 @@
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
-            android:layout_marginTop="15dp"
-            android:layout_marginEnd="30dp"
+            android:layout_marginTop="16dp"
             android:hint="Password"
             app:endIconMode="password_toggle"
-            app:startIconDrawable="@android:drawable/ic_lock_lock">
+            app:layout_constraintTop_toBottomOf="@+id/filledTextField"
+            app:startIconDrawable="@android:drawable/ic_lock_lock"
+            tools:layout_editor_absoluteX="0dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/password_login"
@@ -93,80 +111,93 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
                 android:inputType="textPassword"
-                android:textSize="12sp" />
+                android:textColorHint="#042954"
+                android:textSize="12sp"
+                tools:layout_editor_absoluteX="41dp"
+                tools:layout_editor_absoluteY="98dp" />
         </com.google.android.material.textfield.TextInputLayout>
+
+<!--        <LinearLayout-->
+<!--            android:id="@+id/regist_direct"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:orientation="horizontal">-->
+
+<!--        </LinearLayout>-->
+
+<!--        <LinearLayout-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginTop="8dp"-->
+<!--            android:orientation="horizontal">-->
+
+<!--        </LinearLayout>-->
+        <LinearLayout
+            android:id="@+id/regist_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/filledTextField2"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="52dp">
+
+            <TextView
+                android:id="@+id/textregist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Belum punya akun?"
+                android:textSize="14sp"
+                android:fontFamily="@font/poppins" />
+
+            <TextView
+                android:id="@+id/textregistrasi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" Daftar disini"
+                android:textColor="@color/blue_text"
+                android:textSize="14sp"
+                android:fontFamily="@font/poppins_bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/imageViewfb"
+            android:layout_width="32dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="68dp"
+            android:layout_marginTop="20dp"
+            android:src="@drawable/logofb"
+            app:layout_constraintStart_toStartOf="@+id/regist_group"
+            app:layout_constraintTop_toBottomOf="@+id/regist_group" />
+
+        <ImageView
+            android:id="@+id/imageViewggl"
+            android:layout_width="36dp"
+            android:layout_height="39dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="15dp"
+            android:src="@drawable/lgooggl"
+            app:layout_constraintStart_toEndOf="@+id/imageViewfb"
+            app:layout_constraintTop_toBottomOf="@+id/regist_group" />
 
         <Button
             android:id="@+id/button_login"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="50dp"
+            android:layout_marginTop="12dp"
             android:backgroundTint="#2FC3FF"
             android:fontFamily="@font/poppins_bold"
             android:text="Masuk"
-            android:textColor="#EDF4FF"
-            android:textSize="12sp" />
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/imageViewggl" />
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginBottom="20dp"
-            android:orientation="vertical">
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <TextView
-                android:id="@+id/textregist"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="7dp"
-                android:fontFamily="@font/poppins"
-                android:text="Belum punya akun?"
-                android:textSize="11sp" />
-            <TextView
-                android:id="@+id/textregistrasi"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:textColor="@color/blue_text"
-                android:layout_marginTop="7dp"
-                android:fontFamily="@font/poppins_bold"
-                android:text=" Daftar disini"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_gravity="center"
-                android:layout_marginTop="8dp">
-
-                <ImageView
-                    android:id="@+id/imageViewfb"
-                    android:layout_width="32dp"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="16dp"
-                    android:src="@drawable/logofb" />
-
-                <ImageView
-                    android:id="@+id/imageViewggl"
-                    android:layout_width="36dp"
-                    android:layout_height="39dp"
-                    android:src="@drawable/lgooggl" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
         android:id="@+id/textcopyright"

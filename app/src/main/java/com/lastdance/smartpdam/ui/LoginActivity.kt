@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import com.lastdance.smartpdam.R
 import com.lastdance.smartpdam.databinding.ActivityLoginBinding
 
@@ -28,22 +29,43 @@ class LoginActivity : AppCompatActivity() {
         binding.buttonLogin.setOnClickListener {
             val email = binding.emailLogin.text.toString()
             val password = binding.passwordLogin.text.toString()
-            if (email.isNotEmpty() && password.isNotEmpty()){
-                firebaseAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener{
-                    if (it.isSuccessful){
-                        val intent = Intent(this, MainActivity::class.java)
-                        startActivity(intent)
-                    } else {
-                        Toast.makeText(this, it.exception.toString(), Toast.LENGTH_SHORT).show()
+
+            if (email.isNotEmpty() && password.isNotEmpty()) {
+                firebaseAuth.signInWithEmailAndPassword(email, password)
+                    .addOnCompleteListener {
+                        if (it.isSuccessful) {
+                            val uid = firebaseAuth.currentUser?.uid
+                            val db = FirebaseFirestore.getInstance()
+
+                            uid?.let {
+                                db.collection("users").document(uid).get()
+                                    .addOnSuccessListener { document ->
+                                        if (document.exists()) {
+                                            val nama = document.getString("nama")
+                                            Toast.makeText(this, "Selamat datang, $nama!", Toast.LENGTH_SHORT).show()
+
+                                            val intent = Intent(this, MainActivity::class.java)
+                                            intent.putExtra("namaUser", nama)
+                                            startActivity(intent)
+                                            finish()
+                                        }
+                                    }
+                                    .addOnFailureListener { e ->
+                                        Toast.makeText(this, "Gagal mengambil data: ${e.message}", Toast.LENGTH_SHORT).show()
+                                    }
+                            }
+                        } else {
+                            Toast.makeText(this, it.exception.toString(), Toast.LENGTH_SHORT).show()
+                        }
                     }
-                }
             } else {
-                Toast.makeText(this, "Fields cannot be empty", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Kolom tidak boleh kosong", Toast.LENGTH_SHORT).show()
             }
-            binding.textregistrasi.setOnClickListener {
-                val signupIntent = Intent(this, SignUpActivity::class.java)
-                startActivity(signupIntent)
-            }
+        }
+
+        binding.textregistrasi.setOnClickListener {
+            val signupIntent = Intent(this, SignUpActivity::class.java)
+            startActivity(signupIntent)
         }
         enableEdgeToEdge()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
