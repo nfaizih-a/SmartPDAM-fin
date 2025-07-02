@@ -18,16 +18,6 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/backbutton" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="6dp"
-        android:scrollbars="vertical"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/nama_user" />
-
     <TextView
         android:id="@+id/text_selamatdtg"
         android:layout_width="wrap_content"
@@ -54,15 +44,16 @@
         app:layout_constraintStart_toStartOf="@+id/text_selamatdtg"
         app:layout_constraintTop_toBottomOf="@+id/text_selamatdtg" />
 
-    <TextView
-        android:id="@+id/text_username"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:fontFamily="@font/poppins_semibold"
-        android:textColor="@color/blue_text"
-        android:textSize="16sp"
-        app:layout_constraintStart_toStartOf="@+id/text_selamatdtg"
-        app:layout_constraintTop_toBottomOf="@+id/text_selamatdtg" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_main"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@id/nama_user"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
