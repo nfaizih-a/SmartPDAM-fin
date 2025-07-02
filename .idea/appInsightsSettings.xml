@@ -9,9 +9,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.lastdance.smartpdam" />
-                  <option name="mobileSdkAppId" value="1:401683835598:android:2ea6b6ace59c38a0d87e9f" />
-                  <option name="projectId" value="smartpdam-d22dc" />
-                  <option name="projectNumber" value="401683835598" />
+                  <option name="mobileSdkAppId" value="1:89230296490:android:3b4e00d0476a803c4297d3" />
+                  <option name="projectId" value="smartpdamrev" />
+                  <option name="projectNumber" value="89230296490" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

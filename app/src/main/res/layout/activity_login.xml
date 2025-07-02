@@ -22,7 +22,6 @@
         app:srcCompat="@drawable/logobaru" />
 
     <!--    </LinearLayout>-->
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/linearLayout"
         android:layout_width="320dp"
