@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupRecyclerView() {
         adapter = PerumahanAdapter(perumahanList) { selected ->
             val intent = Intent(this, RumahActivity::class.java)
-            intent.putExtra("perumahanId", selected.id)
+            intent.putExtra("namaPerumahan", selected.id)
             startActivity(intent)
         }
 

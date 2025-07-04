@@ -27,7 +27,7 @@
         android:layout_marginTop="16dp"
         android:fontFamily="@font/poppins_semibold"
         android:text="Selamat Datang!"
-        android:textColor="@color/blue_text"
+        android:textColor="#063C7B"
         android:textSize="14sp"
         app:layout_constraintStart_toStartOf="@+id/button_back"
         app:layout_constraintTop_toBottomOf="@+id/button_back" />
@@ -39,7 +39,7 @@
         android:layout_gravity="center"
         android:fontFamily="@font/poppins_semibold"
         android:text="isi nama"
-        android:textColor="@color/blue_text"
+        android:textColor="#063C7B"
         android:textSize="16sp"
         app:layout_constraintStart_toStartOf="@+id/text_selamatdtg"
         app:layout_constraintTop_toBottomOf="@+id/text_selamatdtg" />
@@ -48,12 +48,25 @@
         android:id="@+id/rv_main"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="6dp"
         android:scrollbars="vertical"
-        app:layout_constraintTop_toBottomOf="@id/nama_user"
+        android:layout_marginTop="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/garis_main" />
+
+    <LinearLayout
+        android:id="@+id/garis_main"
+        android:layout_width="300dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="8dp"
+        android:background="#464646"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/nama_user">
+
+    </LinearLayout>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
