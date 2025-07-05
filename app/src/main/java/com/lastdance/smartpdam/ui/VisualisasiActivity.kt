@@ -6,6 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.github.mikephil.charting.animation.Easing
 import com.github.mikephil.charting.charts.BarChart
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.XAxis
@@ -60,6 +61,8 @@ class VisualisasiActivity : AppCompatActivity() {
                     barChart.axisRight.isEnabled = false
                     barChart.setFitBars(true)
                     barChart.invalidate()
+                    barChart.animateXY(500, 500)
+                    barChart.animateY(1000, Easing.EaseInOutQuad)
                 } else {
                     Toast.makeText(this, "Data tidak ditemukan", Toast.LENGTH_SHORT).show()
                 }
