@@ -1,6 +1,10 @@
 package com.lastdance.smartpdam.ui
 
 import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.github.mikephil.charting.animation.Easing
@@ -12,20 +16,38 @@ import com.github.mikephil.charting.data.BarEntry
 import com.google.firebase.firestore.FirebaseFirestore
 import com.lastdance.smartpdam.R
 
-
 class VisualisasiActivity : AppCompatActivity() {
-    //private lateinit var lineChart: LineChart
+
     private lateinit var barChart: BarChart
+    private lateinit var monthSpinner: Spinner
+    private var monthList: MutableList<String> = mutableListOf() // Menyimpan daftar bulan yang diambil dari Firestore
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_visualisasi)
 
         barChart = findViewById(R.id.barChart)
+        monthSpinner = findViewById(R.id.spinner_bulan)
 
+        // Ambil bulan yang ada di Firestore
+        fetchMonthsFromFirestore()
+
+        // Set listener untuk Spinner
+        monthSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parentView: AdapterView<*>, view: View?, position: Int, id: Long) {
+                val selectedMonth = monthList[position]
+                loadDataForMonth(selectedMonth)
+            }
+
+            override fun onNothingSelected(parentView: AdapterView<*>) {
+                // Do nothing
+            }
+        }
+    }
+
+    private fun fetchMonthsFromFirestore() {
         val perumahanId = intent.getStringExtra("namaPerumahan") ?: return
         val rumahId = intent.getStringExtra("nomorRumah") ?: return
-
-        val today = "07_25" // Ganti dengan logika tanggal dinamis jika perlu
 
         FirebaseFirestore.getInstance()
             .collection("perumahan")
@@ -33,9 +55,41 @@ class VisualisasiActivity : AppCompatActivity() {
             .collection("rumah")
             .document(rumahId)
             .collection("konsumsi")
-            .document(today)
             .get()
-            .addOnSuccessListener {  doc ->
+            .addOnSuccessListener { documents ->
+                // Iterasi dokumen dan ambil nama bulan dari dokumen
+                for (document in documents) {
+                    monthList.add(document.id) // Ambil ID dokumen (misalnya "07_25" atau "08_25")
+                }
+
+                // Setelah data diambil, perbarui Spinner dengan daftar bulan yang ada
+                val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, monthList)
+                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                monthSpinner.adapter = adapter
+
+                // Memuat data untuk bulan pertama di daftar
+                if (monthList.isNotEmpty()) {
+                    loadDataForMonth(monthList[0])
+                }
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, "Gagal mengambil data bulan", Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun loadDataForMonth(month: String) {
+        val perumahanId = intent.getStringExtra("namaPerumahan") ?: return
+        val rumahId = intent.getStringExtra("nomorRumah") ?: return
+
+        FirebaseFirestore.getInstance()
+            .collection("perumahan")
+            .document(perumahanId)
+            .collection("rumah")
+            .document(rumahId)
+            .collection("konsumsi")
+            .document(month)
+            .get()
+            .addOnSuccessListener { doc ->
                 if (doc.exists()) {
                     val entries = ArrayList<BarEntry>()
                     for (i in 1..31) {

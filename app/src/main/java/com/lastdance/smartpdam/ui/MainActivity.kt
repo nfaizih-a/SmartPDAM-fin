@@ -60,14 +60,23 @@ class MainActivity : AppCompatActivity() {
 
         // Tambahkan tombol logout (jika ingin)
         binding.buttonBack.setOnClickListener {
-            firebaseAuth.signOut()
+            val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+            builder.setTitle("Konfirmasi Logout")
+            builder.setMessage("Apakah Anda yakin ingin logout?")
+            builder.setPositiveButton("Ya") { dialog, _ ->
+                firebaseAuth.signOut()
 
-            // Hapus session
-            sharedPref.edit().clear().apply()
+                // Hapus session
+                sharedPref.edit().clear().apply()
 
-            Toast.makeText(this, "Berhasil logout", Toast.LENGTH_SHORT).show()
-            startActivity(Intent(this, LoginActivity::class.java))
-            finish()
+                Toast.makeText(this, "Berhasil logout", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, LoginActivity::class.java))
+                finish()
+            }
+            builder.setNegativeButton("Tidak") { dialog, _ ->
+                dialog.dismiss()
+            }
+            builder.show()
         }
     }
     private fun setupRecyclerView() {
@@ -79,6 +88,11 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvMain.layoutManager = LinearLayoutManager(this)
         binding.rvMain.adapter = adapter
+    }
+    private fun goToMainActivity() {
+        val intent = Intent(this, MainActivity::class.java)
+        startActivity(intent)
+        finish() // Tutup SplashActivity
     }
     private fun loadPerumahanData() {
         db.collection("perumahan")
@@ -97,5 +111,5 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Gagal mengambil data: ${e.message}", Toast.LENGTH_SHORT).show()
                 Log.e("MainActivity", "Firestore error", e)
             }
-}
+    }
 }
