@@ -19,6 +19,19 @@
         app:layout_constraintTop_toBottomOf="@+id/garis_v2" />
 
     <TextView
+        android:id="@+id/bulan_pilih"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/poppins"
+        android:text="Pilih Bulan"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/garis_visualisasi" />
+
+    <TextView
         android:id="@+id/tagihan_air"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -88,9 +101,9 @@
         android:id="@+id/spinner_bulan"
         android:layout_width="150dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:fontFamily="@font/poppins_regular"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/garis_visualisasi" />
+        android:fontFamily="@font/poppins"
+        app:layout_constraintStart_toEndOf="@+id/bulan_pilih"
+        app:layout_constraintTop_toBottomOf="@+id/garis_visualisasi" />
 </androidx.constraintlayout.widget.ConstraintLayout>

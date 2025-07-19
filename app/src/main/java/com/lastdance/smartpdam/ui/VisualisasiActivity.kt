@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.github.mikephil.charting.animation.Easing
@@ -23,6 +24,9 @@ class VisualisasiActivity : AppCompatActivity() {
     private lateinit var monthSpinner: Spinner
     private var monthList: MutableList<String> = mutableListOf() // Menyimpan daftar bulan yang diambil dari Firestore
     private var dataListener: ListenerRegistration? = null
+    private lateinit var penggunaanAirText: TextView
+    private lateinit var tagihanAirText: TextView
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +34,8 @@ class VisualisasiActivity : AppCompatActivity() {
 
         barChart = findViewById(R.id.barChart)
         monthSpinner = findViewById(R.id.spinner_bulan)
+        penggunaanAirText = findViewById(R.id.penggunaan_air)
+        tagihanAirText = findViewById(R.id.tagihan_air)
 
         // Ambil bulan yang ada di Firestore
         fetchMonthsFromFirestore()
@@ -105,12 +111,20 @@ class VisualisasiActivity : AppCompatActivity() {
                 }
                 if (doc != null && doc.exists()) {
                     val entries = ArrayList<BarEntry>()
+                    var totalAir = 0f
                     for (i in 1..31) {
                         val value = doc.getLong(i.toString())?.toFloat() ?: 0f
                         entries.add(BarEntry(i.toFloat(), value))
+                        totalAir += value
                     }
 
-                    val dataSet = BarDataSet(entries, "Konsumsi Air Harian")
+                    penggunaanAirText.text = "Total penggunaan air : ${totalAir.toInt()} Liter"
+
+                    // Hitung tagihan air (harga per liter Rp 6,75)
+                    val tagihan = totalAir * 6.75
+                    tagihanAirText.text = "Estimasi tagihan air : Rp. ${String.format("%,.2f", tagihan)},-"
+
+                    val dataSet = BarDataSet(entries, "Konsumsi Air Harian (Liter)")
                     dataSet.color = resources.getColor(R.color.blue_text, theme)
                     dataSet.valueTextSize = 10f
 
@@ -123,6 +137,8 @@ class VisualisasiActivity : AppCompatActivity() {
                     barChart.animateXY(500, 500)
                     barChart.animateY(1000, Easing.EaseInOutQuad)
                 } else {
+                    penggunaanAirText.text = "Total penggunaan air : 0 Liter"
+                    tagihanAirText.text = "Estimasi tagihan air : Rp 0,00"
                     Toast.makeText(this, "Data tidak ditemukan", Toast.LENGTH_SHORT).show()
                 }
             }
