@@ -14,6 +14,7 @@ import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 import com.lastdance.smartpdam.R
 
 class VisualisasiActivity : AppCompatActivity() {
@@ -21,6 +22,7 @@ class VisualisasiActivity : AppCompatActivity() {
     private lateinit var barChart: BarChart
     private lateinit var monthSpinner: Spinner
     private var monthList: MutableList<String> = mutableListOf() // Menyimpan daftar bulan yang diambil dari Firestore
+    private var dataListener: ListenerRegistration? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +36,12 @@ class VisualisasiActivity : AppCompatActivity() {
 
         // Set listener untuk Spinner
         monthSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parentView: AdapterView<*>, view: View?, position: Int, id: Long) {
+            override fun onItemSelected(
+                parentView: AdapterView<*>,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
                 val selectedMonth = monthList[position]
                 loadDataForMonth(selectedMonth)
             }
@@ -81,16 +88,22 @@ class VisualisasiActivity : AppCompatActivity() {
         val perumahanId = intent.getStringExtra("namaPerumahan") ?: return
         val rumahId = intent.getStringExtra("nomorRumah") ?: return
 
-        FirebaseFirestore.getInstance()
+        // Remove previous listener jika ada (penting supaya tidak double listener!)
+        dataListener?.remove()
+
+        dataListener = FirebaseFirestore.getInstance()
             .collection("perumahan")
             .document(perumahanId)
             .collection("rumah")
             .document(rumahId)
             .collection("konsumsi")
             .document(month)
-            .get()
-            .addOnSuccessListener { doc ->
-                if (doc.exists()) {
+            .addSnapshotListener { doc, e ->
+                if (e != null) {
+                    Toast.makeText(this, "Gagal memuat data", Toast.LENGTH_SHORT).show()
+                    return@addSnapshotListener
+                }
+                if (doc != null && doc.exists()) {
                     val entries = ArrayList<BarEntry>()
                     for (i in 1..31) {
                         val value = doc.getLong(i.toString())?.toFloat() ?: 0f
@@ -113,8 +126,9 @@ class VisualisasiActivity : AppCompatActivity() {
                     Toast.makeText(this, "Data tidak ditemukan", Toast.LENGTH_SHORT).show()
                 }
             }
-            .addOnFailureListener {
-                Toast.makeText(this, "Gagal memuat data", Toast.LENGTH_SHORT).show()
-            }
+    }
+    override fun onDestroy() {
+        super.onDestroy()
+        dataListener?.remove()
     }
 }
