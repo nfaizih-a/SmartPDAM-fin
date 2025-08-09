@@ -16,6 +16,7 @@ import com.lastdance.smartpdam.R
 import com.lastdance.smartpdam.adapter.Perumahan
 import com.lastdance.smartpdam.adapter.PerumahanAdapter
 import com.lastdance.smartpdam.databinding.ActivityMainBinding
+import androidx.core.view.isVisible
 
 class MainActivity : AppCompatActivity() {
 
@@ -32,6 +33,8 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(binding.root)
         setupRecyclerView()
+
+        showLoading(true)
         loadPerumahanData()
         enableEdgeToEdge()
 
@@ -79,6 +82,11 @@ class MainActivity : AppCompatActivity() {
             builder.show()
         }
     }
+    private fun showLoading(loading: Boolean) {
+        binding.proBar.isVisible = loading
+        binding.rvMain.isVisible = !loading
+        binding.emptyState?.isVisible = false // kalau ada emptyState
+    }
     private fun setupRecyclerView() {
         adapter = PerumahanAdapter(perumahanList) { selected ->
             val intent = Intent(this, RumahActivity::class.java)
@@ -95,21 +103,32 @@ class MainActivity : AppCompatActivity() {
         finish() // Tutup SplashActivity
     }
     private fun loadPerumahanData() {
+        showLoading(true)
+
         db.collection("perumahan")
             .get()
             .addOnSuccessListener { documents ->
                 perumahanList.clear()
                 for (doc in documents) {
                     val nama = doc.getString("nama") ?: ""
-                    val id = doc.id // ID dokumen: griya_alam_sejati
-                    val perumahan = Perumahan(id = id, nama = nama)
-                    perumahanList.add(perumahan)
+                    val id = doc.id
+                    perumahanList.add(Perumahan(id = id, nama = nama))
                 }
                 adapter.notifyDataSetChanged()
+
+                showLoading(false)
+                // Tampilkan empty state jika kosong
+                if (perumahanList.isEmpty()) {
+                    binding.rvMain.isVisible = false
+                    binding.emptyState?.isVisible = true
+                }
             }
             .addOnFailureListener { e ->
+                showLoading(false)
                 Toast.makeText(this, "Gagal mengambil data: ${e.message}", Toast.LENGTH_SHORT).show()
                 Log.e("MainActivity", "Firestore error", e)
+                // Opsional: tampilkan emptyState juga
+                binding.emptyState?.isVisible = true
             }
     }
 }
