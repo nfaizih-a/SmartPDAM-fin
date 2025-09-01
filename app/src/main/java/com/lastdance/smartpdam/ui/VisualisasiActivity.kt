@@ -94,7 +94,7 @@ class VisualisasiActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { doc ->
                 val namaPerumahan = doc.getString("nama") ?: perumahanId  // fallback ke ID
-                namaPerum.text = "Perumahan : " + namaPerumahan
+                namaPerum.text = "Perumahan    : " + namaPerumahan
             }
             .addOnFailureListener { e ->
                 Log.e("HeaderInfo", "Gagal ambil nama perumahan", e)
@@ -107,7 +107,7 @@ class VisualisasiActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { doc ->
                 val namaRumah = doc.getString("nama") ?: rumahId // fallback ke ID
-                blokPerum.text = "Blok/No : " + namaRumah
+                blokPerum.text = "Blok/No             : " + namaRumah
             }
             .addOnFailureListener { e ->
                 Log.e("HeaderInfo", "Gagal ambil nama rumah", e)
@@ -145,7 +145,7 @@ class VisualisasiActivity : AppCompatActivity() {
     }
     private fun scheduleAutoExportWorker() {
         val perumahanId = intent.getStringExtra("namaPerumahan")
-        val rumahId = intent.getStringExtra("nomorRumah")
+        val rumahId = intent.getStringExtra("nomorRumah")   
 
         if (perumahanId == null || rumahId == null) {
             Log.e("ScheduleWorker", "ID Perumahan atau Rumah tidak ditemukan, penjadwalan dibatalkan.")
@@ -201,8 +201,8 @@ class VisualisasiActivity : AppCompatActivity() {
                 } else {
                     barChart.clear()
                     barChart.invalidate()
-                    penggunaanAirText.text = "Total penggunaan air : 0 Liter"
-                    tagihanAirText.text = "Estimasi tagihan air : Rp 0,00"
+                    penggunaanAirText.text = "Total penggunaan air  : 0 Liter"
+                    tagihanAirText.text = "Estimasi tagihan air        : Rp 0,00"
                     Toast.makeText(this, "Data untuk bulan $month tidak ditemukan", Toast.LENGTH_SHORT).show()
                 }
             }
@@ -229,11 +229,11 @@ class VisualisasiActivity : AppCompatActivity() {
         val totalM3 = totalLiter / LITER_PER_M3.toFloat()
 
         // Tampilkan total penggunaan dalam m³ dengan 4 angka desimal
-        penggunaanAirText.text = "Total penggunaan air : ${String.format("%.4f", totalM3)} m³"
+        penggunaanAirText.text = "Total penggunaan air    : ${String.format("%.4f", totalM3)} m³"
 
         // Hitung tagihan berdasarkan harga per m³
         val tagihan = totalM3 * HARGA_PER_M3
-        tagihanAirText.text = "Estimasi tagihan air : Rp ${String.format("%,.2f", tagihan)}"
+        tagihanAirText.text = "Estimasi tagihan air        : Rp ${String.format("%,.2f", tagihan)}"
 
         // Ubah label dataset chart
         val dataSet = BarDataSet(entries, " ")
